@@ -32,11 +32,24 @@ Here is the list of available Registry Annotations:
 - `TileRegistry` for **TileEntityType**
 - `ContainerRegistry` for **ContainerType**
 
-## Extras
-There are a few components that can be applied to change the behaviour.  
+## Registry Handlers
 
-### Blocks
-By default, **Block**s create a default **BlockItem** and register them to.  
-There are two interfaces you can apply to your **Block** class to change that:
-- `IHasNoBlockItem` will disable the creation of the **BlockItem** completely.  
-- `IHasCustomBlockItem` provides a method for you to create a different **BlockItem** rather than the default.
+There are Registry Handlers which can modify various aspects of the registry process for content using chainable methods.
+For example, by default any registered block creates a corresponding **BlockItem**, however you may not want it to do so.
+Simply at some point before the registry process (in the **Mod** or **Block** constructor for example) register new handler like so:
+```java
+    public FruitBlock(Properties properties) {
+        super(properties.notSolid().variableOpacity().noDrops().doesNotBlockMovement());
+        QLibApi.getBlockRegistryHandler(this)
+                .noBlockItem()
+                .register();
+    }
+```
+Here is the list of available Registry Handlers:
+- `ItemRegistryHandler` for **Item**
+  - Disable or set custom models
+- `BlockRegistryHandler` for **Block**
+  - Disable or set custom **BlockItem**
+  - Disable or set custom models
+  - Disable or set custom loottable
+
