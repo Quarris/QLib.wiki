@@ -34,8 +34,8 @@ Here is the list of available Registry Annotations:
 
 ## Registry Handlers
 
-There are Registry Handlers which can modify various aspects of the registry process for content using chainable methods.
-For example, by default any registered block creates a corresponding **BlockItem**, however you may not want it to do so.
+There are Registry Handlers which can modify various aspects of the registry process for content using chainable methods.  
+For example, by default any registered block creates a corresponding **BlockItem**, however you may not want it to do so.  
 Simply at some point before the registry process (in the **Mod** or **Block** constructor for example) register new handler like so:
 ```java
     public FruitBlock(Properties properties) {
